@@ -282,7 +282,7 @@ export default async function ServiceLocationPage({
                   <li key={o.id}>
                     <Link
                       href={`/${service.slug}/${o.slug}`}
-                      className="text-sm text-white/60 underline-offset-4 hover:text-white hover:underline"
+                      className="inline-block py-1.5 text-sm text-white/60 underline-offset-4 hover:text-white hover:underline"
                     >
                       {o.municipality}
                     </Link>

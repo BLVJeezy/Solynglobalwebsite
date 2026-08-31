@@ -21,7 +21,11 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
               </span>
             ) : (
               <>
-                <Link href={crumb.path} className="hover:text-accent hover:underline underline-offset-2">
+                {/* §47 — py-1 lifts the hit area past the 24px WCAG minimum. */}
+                <Link
+                  href={crumb.path}
+                  className="inline-block py-1 underline-offset-2 hover:text-accent hover:underline"
+                >
                   {crumb.name}
                 </Link>
                 <span aria-hidden="true" className="text-line-strong">

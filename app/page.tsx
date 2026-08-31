@@ -275,7 +275,7 @@ export default function HomePage() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="text-base text-ink-muted underline-offset-4 hover:text-accent hover:underline"
+                      className="inline-flex min-h-11 items-center text-base text-ink-muted underline-offset-4 hover:text-accent hover:underline"
                     >
                       {l.label}
                     </Link>

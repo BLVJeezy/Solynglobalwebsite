@@ -56,10 +56,19 @@ function FooterColumn({
   return (
     <div>
       <h2 className="text-sm font-semibold text-white">{title}</h2>
-      <ul className="mt-4 space-y-2.5">
+      {/*
+        §47 — touch targets. A bare 17px-tall text link is hard to hit on a
+        phone, so links get vertical padding on small screens (≈33px of hit
+        area, clearing the 24px WCAG 2.5.8 minimum with margin) and tighten
+        back up at md where a precise pointer is likely.
+      */}
+      <ul className="mt-3 space-y-1 md:mt-4 md:space-y-2.5">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="text-sm text-white/60 transition-colors hover:text-white">
+            <Link
+              href={l.href}
+              className="block py-2 text-sm text-white/60 transition-colors hover:text-white md:py-0"
+            >
               {l.label}
             </Link>
           </li>
@@ -92,14 +101,20 @@ export function Footer() {
                 </p>
                 {COMPANY.email ? (
                   <p className="mt-2">
-                    <a href={`mailto:${COMPANY.email}`} className="transition-colors hover:text-white">
+                    <a
+                      href={`mailto:${COMPANY.email}`}
+                      className="inline-block py-1.5 transition-colors hover:text-white md:py-0"
+                    >
                       {COMPANY.email}
                     </a>
                   </p>
                 ) : null}
                 {COMPANY.phone ? (
                   <p className="mt-1">
-                    <a href={`tel:${COMPANY.phone}`} className="transition-colors hover:text-white">
+                    <a
+                      href={`tel:${COMPANY.phone}`}
+                      className="inline-block py-1.5 transition-colors hover:text-white md:py-0"
+                    >
                       {COMPANY.phoneDisplay ?? COMPANY.phone}
                     </a>
                   </p>
@@ -135,17 +150,17 @@ export function Footer() {
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
-              <Link href="/kennisbank" className="text-sm text-white/45 transition-colors hover:text-white">
+              <Link href="/kennisbank" className="inline-block py-1.5 text-sm text-white/45 transition-colors hover:text-white md:py-0">
                 Kennisbank
               </Link>
             </li>
             <li>
-              <Link href="/privacy" className="text-sm text-white/45 transition-colors hover:text-white">
+              <Link href="/privacy" className="inline-block py-1.5 text-sm text-white/45 transition-colors hover:text-white md:py-0">
                 Privacy
               </Link>
             </li>
             <li>
-              <Link href="/terms" className="text-sm text-white/45 transition-colors hover:text-white">
+              <Link href="/terms" className="inline-block py-1.5 text-sm text-white/45 transition-colors hover:text-white md:py-0">
                 Voorwaarden
               </Link>
             </li>

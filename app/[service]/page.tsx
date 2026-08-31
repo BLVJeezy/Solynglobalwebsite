@@ -250,7 +250,7 @@ export default async function ServiceHubPage({
                   <li key={s.slug}>
                     <Link
                       href={`/${s.slug}`}
-                      className="text-sm text-white/60 underline-offset-4 hover:text-white hover:underline"
+                      className="inline-block py-1.5 text-sm text-white/60 underline-offset-4 hover:text-white hover:underline"
                     >
                       {s.displayName}
                     </Link>

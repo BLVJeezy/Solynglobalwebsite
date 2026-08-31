@@ -225,7 +225,7 @@ export function CityPage({ slug }: { slug: string }) {
                 <li key={c.slug}>
                   <Link
                     href={`/${c.slug}`}
-                    className="text-sm text-white/60 underline-offset-4 hover:text-white hover:underline"
+                    className="inline-block py-1.5 text-sm text-white/60 underline-offset-4 hover:text-white hover:underline"
                   >
                     {c.name}
                   </Link>
