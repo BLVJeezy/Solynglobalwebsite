@@ -343,7 +343,7 @@ export default function HomePage() {
             <div className="md:col-span-4 lg:col-span-3">
               <div className="relative aspect-square overflow-hidden rounded-xl border border-line bg-raised">
                 <Image
-                  src="/images/jason-founder.png"
+                  src="/images/jason-founder.webp"
                   alt={
                     COMPANY.founderFirstName
                       ? `${COMPANY.founderFirstName}, oprichter van Solyn Global`
