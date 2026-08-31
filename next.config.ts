@@ -34,12 +34,27 @@ const nextConfig: NextConfig = {
   },
 
   /**
-   * §5 / §7: no legacy route is redirected. Every known historical URL is
-   * served at its original path with a 200. This array is intentionally empty
-   * and must stay empty unless a redirect is justified by crawl data.
+   * §5 / §7 — only TWO redirects exist, and neither is a new decision.
+   *
+   * Both paths already redirect in production, but as CLIENT-SIDE React Router
+   * `<Navigate>` calls, which a crawler never sees: Googlebot receives a 200
+   * with an empty shell. Promoting them to real 301s preserves the exact
+   * behaviour users already get while making it legible to search engines.
+   *
+   * Every other legacy route is served at its original path with a 200.
+   * Do not add to this list without crawl data justifying the loss.
    */
   async redirects() {
-    return [];
+    return [
+      // `statusCode: 301` rather than `permanent: true` — the latter emits a
+      // 308. Google treats them alike, but the migration map specifies 301 and
+      // plenty of log analysers and legacy tooling still special-case it.
+      //
+      // Production: {path:"/about", element:<Navigate to="/" replace/>}
+      { source: "/about", destination: "/", statusCode: 301 },
+      // Production: {path:"/pricing", element:<Navigate to="/apply" replace/>}
+      { source: "/pricing", destination: "/apply", statusCode: 301 },
+    ];
   },
 };
 
